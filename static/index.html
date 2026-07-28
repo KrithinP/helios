@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>HELIOS</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="frame">
+
+  <header class="hdr">
+    <div class="crest"><img id="crest" src="/crest.png" alt="" onerror="this.style.display='none'"></div>
+    <div class="titles">
+      <h1>HELIOS</h1>
+      <p class="sub">PHN16S&#8209;71 &#183; 制御盤 &#183; tame the fire</p>
+    </div>
+    <div class="status-lamp" id="lamp" title="driver"></div>
+  </header>
+
+  <!-- TELEMETRY -->
+  <section class="panel">
+    <h2 class="lbl">TELEMETRY</h2>
+    <div class="gauges">
+      <div class="gauge" id="g-cpu">
+        <span class="g-name">CPU</span>
+        <span class="g-val"><b id="cpu-temp">--</b><i>&deg;C</i></span>
+        <div class="bar"><div class="fill" id="cpu-bar"></div></div>
+        <span class="g-sub" id="cpu-rpm">-- RPM</span>
+      </div>
+      <div class="gauge" id="g-gpu">
+        <span class="g-name">GPU</span>
+        <span class="g-val"><b id="gpu-temp">--</b><i>&deg;C</i></span>
+        <div class="bar"><div class="fill" id="gpu-bar"></div></div>
+        <span class="g-sub" id="gpu-rpm">-- RPM</span>
+      </div>
+      <div class="gauge" id="g-pwr">
+        <span class="g-name">DGPU</span>
+        <span class="g-val"><b id="gpu-pwr">--</b><i>W</i></span>
+        <div class="bar"><div class="fill" id="pwr-bar"></div></div>
+        <span class="g-sub" id="gpu-pstate">P-</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROFILE -->
+  <section class="panel">
+    <h2 class="lbl">THERMAL PROFILE</h2>
+    <div class="profiles" id="profiles">
+      <button class="pf" data-p="eco"><span class="k">&#9601;</span>ECO</button>
+      <button class="pf" data-p="quiet"><span class="k">&#9602;</span>QUIET</button>
+      <button class="pf" data-p="balanced"><span class="k">&#9604;</span>BALANCED</button>
+      <button class="pf" data-p="performance"><span class="k">&#9606;</span>PERFORMANCE</button>
+      <button class="pf pf-turbo" data-p="turbo"><span class="k">&#9608;</span>TURBO</button>
+    </div>
+  </section>
+
+  <!-- POWER MODE -->
+  <section class="panel">
+    <h2 class="lbl">POWER MODE</h2>
+    <div class="fanrow" id="powermodes">
+      <button class="btn pm" data-pm="class">CLASS<span class="pm-sub">max battery</span></button>
+      <button class="btn pm" data-pm="balanced">BALANCED<span class="pm-sub">everyday</span></button>
+      <button class="btn pm" data-pm="performance">PERFORMANCE<span class="pm-sub">plugged in</span></button>
+    </div>
+    <p class="hint" id="pm-hint">bundles profile + fans + screen + CPU power + keyboard</p>
+  </section>
+
+  <div class="row">
+    <!-- FANS -->
+    <section class="panel grow">
+      <h2 class="lbl">COOLING</h2>
+      <div class="fanrow" id="curves">
+        <button class="btn cv" data-c="silent">SILENT</button>
+        <button class="btn cv" data-c="balanced">BALANCED</button>
+        <button class="btn cv" data-c="cool">COOL</button>
+      </div>
+      <p class="hint" id="curve-hint">curve off &#183; auto/manual</p>
+      <div class="fanrow">
+        <button class="btn" id="fan-auto">AUTO</button>
+        <button class="btn" id="fan-max">MAX</button>
+      </div>
+      <label class="sl">CPU FAN <b id="fc-v">0</b>%
+        <input type="range" id="fan-cpu" min="0" max="100" step="5" value="0">
+      </label>
+      <label class="sl">GPU FAN <b id="fg-v">0</b>%
+        <input type="range" id="fan-gpu" min="0" max="100" step="5" value="0">
+      </label>
+      <button class="btn wide" id="fan-apply">APPLY FANS</button>
+      <p class="hint" id="fan-hint">0 = automatic</p>
+    </section>
+
+    <!-- POWER -->
+    <section class="panel">
+      <h2 class="lbl">POWER</h2>
+      <button class="toggle" id="batt">
+        <span class="t-dot"></span>
+        <span class="t-txt">BATTERY LIMIT<br><i>cap charge ~80%</i></span>
+      </button>
+      <button class="toggle" id="fullcharge" style="margin-top:10px">
+        <span class="t-dot"></span>
+        <span class="t-txt">FULL CHARGE TODAY<br><i>100% once, cap auto-restores</i></span>
+      </button>
+    </section>
+  </div>
+
+  <!-- RGB -->
+  <section class="panel">
+    <h2 class="lbl">KEYBOARD</h2>
+    <div class="rgbrow">
+      <input type="color" id="rgb-col" value="#a8e6ff">
+      <div class="modes" id="modes">
+        <button class="btn sm" data-m="static">STATIC</button>
+        <button class="btn sm" data-m="breathing">BREATHE</button>
+        <button class="btn sm" data-m="wave">WAVE</button>
+        <button class="btn sm" data-m="shifting">SHIFT</button>
+        <button class="btn sm" data-m="zoom">ZOOM</button>
+        <button class="btn sm" data-m="meteor">METEOR</button>
+        <button class="btn sm" data-m="twinkle">TWINKLE</button>
+        <button class="btn sm" data-m="neon">NEON</button>
+        <button class="btn sm danger" data-m="off">OFF</button>
+      </div>
+    </div>
+    <div class="rgbrow">
+      <div class="presets" id="presets">
+        <button class="btn sm" data-preset="a8e6ff">ARCTIC</button>
+        <button class="btn sm" data-preset="ffffff">WHITE</button>
+        <button class="btn sm" data-preset="00aec7">TEAL</button>
+      </div>
+    </div>
+    <label class="sl">BRIGHTNESS <b id="br-v">100</b>%
+      <input type="range" id="rgb-bright" min="0" max="100" step="5" value="100">
+    </label>
+    <button class="toggle" id="kb-timeout">
+      <span class="t-dot"></span>
+      <span class="t-txt">ALWAYS ON<br><i>disable idle backlight timeout</i></span>
+    </button>
+    <div class="zones">
+      <span class="zlbl">ZONES</span>
+      <input type="color" class="z" value="#ff3b30">
+      <input type="color" class="z" value="#ff9500">
+      <input type="color" class="z" value="#00aec7">
+      <input type="color" class="z" value="#5e5ce6">
+      <button class="btn sm" id="zapply">SET ZONES</button>
+    </div>
+  </section>
+
+  <!-- SYSTEM MONITOR -->
+  <section class="panel">
+    <h2 class="lbl">SYSTEM MONITOR</h2>
+    <div class="mon">
+      <div class="mon-row">
+        <span class="mon-k">CPU</span>
+        <div class="bar"><div class="fill" id="m-cpu-bar"></div></div>
+        <span class="mon-v"><b id="m-cpu">--</b>%</span>
+      </div>
+      <div class="cores" id="m-cores"></div>
+      <p class="mon-sub"><span id="m-cpu-freq">-- MHz</span> &#183; <span id="m-cpu-temp">--&deg;C</span> &#183; load <span id="m-load">--</span></p>
+
+      <div class="mon-row">
+        <span class="mon-k">RAM</span>
+        <div class="bar"><div class="fill" id="m-mem-bar"></div></div>
+        <span class="mon-v"><b id="m-mem">--</b>%</span>
+      </div>
+      <p class="mon-sub" id="m-mem-sub">-- / -- GB &#183; swap --</p>
+
+      <div class="mon-row">
+        <span class="mon-k">GPU</span>
+        <div class="bar"><div class="fill" id="m-gpu-bar"></div></div>
+        <span class="mon-v"><b id="m-gpu">--</b>%</span>
+      </div>
+      <p class="mon-sub" id="m-gpu-sub">-- MiB &#183; --&deg;C &#183; -- W &#183; P-</p>
+
+      <div class="mon-grid">
+        <div><span>DISK ↓↑</span><b id="m-disk">-- / --</b></div>
+        <div><span>NET ↓↑</span><b id="m-net">-- / --</b></div>
+        <div><span>STORAGE</span><b id="m-store">--</b></div>
+        <div><span>BATTERY</span><b id="m-batt">--</b></div>
+        <div><span>DRAW</span><b id="m-batt-w">--</b></div>
+        <div><span>REMAINING</span><b id="m-batt-eta">--</b></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SYSTEM -->
+  <section class="panel sys">
+    <h2 class="lbl">SYSTEM</h2>
+    <div class="sysgrid">
+      <div><span>DRIVER</span><b id="s-drv">linuwu_sense</b></div>
+      <div><span>PROFILE</span><b id="s-prof">--</b></div>
+      <div><span>FANS</span><b id="s-fan">--</b></div>
+      <div><span>WRITES</span><b id="s-w">0</b></div>
+      <div><span>BLOCKED</span><b id="s-b">0</b></div>
+      <div><span>UPTIME</span><b id="s-up">--</b></div>
+    </div>
+    <p class="hint" id="s-note">no background writes &#183; reads never mutate state</p>
+  </section>
+
+  <footer class="ftr">
+    <span id="toast" class="toast"></span>
+    <span class="wstat" id="wstat">writes 0 &#183; blocked 0</span>
+  </footer>
+
+</div>
+<script src="/app.js"></script>
+</body>
+</html>
